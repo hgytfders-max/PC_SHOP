@@ -1,0 +1,22 @@
+RewriteEngine On
+
+RewriteRule ^includes/ - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^catalog/?$ catalog.php [QSA,L]
+RewriteRule ^catalog/([a-z0-9-]+)/?$ product.php?slug=$1 [QSA,L]
+RewriteRule ^cart/?$ cart.php [QSA,L]
+RewriteRule ^checkout/?$ checkout.php [QSA,L]
+RewriteRule ^orders/?$ orders.php [QSA,L]
+RewriteRule ^profile/?$ profile.php [QSA,L]
+RewriteRule ^admin/?$ admin.php [QSA,L]
+RewriteRule ^about/?$ about.php [QSA,L]
+RewriteRule ^delivery/?$ delivery.php [QSA,L]
+RewriteRule ^payment/?$ payment.php [QSA,L]
+RewriteRule ^warranty/?$ warranty.php [QSA,L]
+RewriteRule ^api/(.*)$ api.php [QSA,L]
+
+RewriteRule ^ index.php [QSA,L]
